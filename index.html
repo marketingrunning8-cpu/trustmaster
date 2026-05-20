@@ -1,0 +1,1057 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --maroon: #8B0050;
+            --maroon2: #6a003c;
+            --gold: #FFD700;
+            --gold2: #FFC200;
+            --gold3: #B8860B;
+            --dark: #110009;
+            --card: #1a000f;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--dark);
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ── Animated BG ── */
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(139, 0, 80, 0.5) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 10% 90%, rgba(80, 0, 40, 0.35) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 90% 70%, rgba(255, 215, 0, 0.04) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── Floating sparks ── */
+
+        .sparks {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .spark {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gold);
+            animation: spark-up linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes spark-up {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-5vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .wrapper {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px 100px;
+        }
+
+        /* ══ CARD ══ */
+
+        .card {
+            max-width: 440px;
+            width: 100%;
+            background: var(--card);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.18);
+            box-shadow: 0 0 0 1px rgba(139, 0, 80, 0.25), 0 0 60px rgba(139, 0, 80, 0.25), 0 30px 80px rgba(0, 0, 0, 0.7);
+            animation: rise .9s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── Ticker ── */
+
+        .ticker {
+            background: linear-gradient(90deg, #6a003c, #8B0050, #b0005e, #8B0050, #6a003c);
+            background-size: 200% auto;
+            animation: ticker-bg 4s linear infinite;
+            padding: 7px 0;
+            overflow: hidden;
+        }
+
+        @keyframes ticker-bg {
+            0% {
+                background-position: 0% center
+            }
+            100% {
+                background-position: 200% center
+            }
+        }
+
+        .ticker-inner {
+            display: flex;
+            gap: 32px;
+            animation: scroll 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0)
+            }
+            100% {
+                transform: translateX(-50%)
+            }
+        }
+
+        .ticker-item {
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        /* ── Logo Hero ── */
+
+        .hero {
+            padding: 32px 28px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Static bordered logo */
+
+        .logo-frame {
+            width: 140px;
+            height: 140px;
+            border-radius: 20px;
+            border: 3px solid rgba(255, 215, 0, 0.55);
+            box-shadow: 0 0 0 6px rgba(139, 0, 80, 0.2), 0 0 40px rgba(255, 215, 0, 0.2), 0 0 80px rgba(139, 0, 80, 0.3);
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+            margin-bottom: 22px;
+            background: var(--dark);
+        }
+
+        /* Subtle corner accents */
+
+        .logo-frame::before,
+        .logo-frame::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-color: var(--gold);
+            border-style: solid;
+            opacity: 0.6;
+        }
+
+        .logo-frame::before {
+            top: 6px;
+            left: 6px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .logo-frame::after {
+            bottom: 6px;
+            right: 6px;
+            border-width: 0 2px 2px 0;
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .brand-name {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700 0%, #FFF8DC 45%, #FFD700 65%, #B8860B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+            text-align: center;
+            line-height: 1.1;
+            filter: drop-shadow(0 2px 10px rgba(255, 215, 0, 0.25));
+        }
+
+        .brand-sub {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 8px;
+            color: rgba(255, 215, 0, 0.45);
+            text-transform: uppercase;
+            margin-top: 6px;
+            text-align: center;
+        }
+
+        /* divider */
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            margin: 0 24px;
+        }
+
+        /* ── Tagline ── */
+
+        .tagline {
+            padding: 20px 28px 14px;
+            text-align: center;
+        }
+
+        .tagline h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.55;
+        }
+
+        .tagline h2 em {
+            font-style: normal;
+            background: linear-gradient(135deg, var(--gold), var(--gold2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline p {
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.42);
+            line-height: 1.7;
+        }
+
+        /* ── Stats ── */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin: 0 22px 22px;
+            border: 1px solid rgba(255, 215, 0, 0.12);
+            border-radius: 16px;
+            overflow: hidden;
+            background: rgba(139, 0, 80, 0.08);
+        }
+
+        .stat {
+            padding: 16px 8px;
+            text-align: center;
+            position: relative;
+        }
+
+        .stat:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 18%;
+            height: 64%;
+            width: 1px;
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .stat-val {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        /* ── Download Button ── */
+
+        .btn-wrap {
+            padding: 0 22px 22px;
+            position: relative;
+        }
+
+        .btn-bg {
+            position: absolute;
+            inset: 10px 22px 22px;
+            background: rgba(80, 255, 0, 0.15);
+            filter: blur(18px);
+            border-radius: 16px;
+            animation: btn-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes btn-glow {
+            0%,
+            100% {
+                opacity: .4
+            }
+            50% {
+                opacity: .8
+            }
+        }
+
+        .btn-download {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 18px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #50ff00 0%, #38a020 40%, #d4c200 75%, #28c01a 100%);
+            background-size: 200% auto;
+            color: #1a0010;
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 6px 28px rgba(80, 200, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.5);
+            animation: shimmer 3s linear infinite;
+            transition: transform .15s, box-shadow .15s;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 0% center
+            }
+            100% {
+                background-position: 200% center
+            }
+        }
+
+        .btn-download::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%);
+            transform: translateX(-120%);
+            animation: shine 2.5s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0%,
+            55% {
+                transform: translateX(-120%)
+            }
+            100% {
+                transform: translateX(120%)
+            }
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 36px rgba(80, 200, 0, 0.45);
+        }
+
+        .btn-download:active {
+            transform: translateY(0);
+        }
+
+        .pulse {
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            border: 2px solid rgba(255, 215, 0, 0.6);
+            animation: pulse 2s ease-out infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: .7
+            }
+            100% {
+                transform: scale(1.06);
+                opacity: 0
+            }
+        }
+
+        /* ── Rate Slider ── */
+
+        .rates-section {
+            margin: 0 22px 22px;
+        }
+
+        .rates-head {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--gold);
+            text-transform: uppercase;
+            padding: 11px 18px;
+            background: rgba(139, 0, 80, 0.22);
+            border: 1px solid rgba(255, 215, 0, 0.14);
+            border-radius: 14px 14px 0 0;
+            border-bottom: none;
+        }
+
+        .rate-tabs {
+            display: flex;
+            gap: 8px;
+            padding: 10px 12px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            border-top: none;
+            border-bottom: none;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .rate-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .rate-tab {
+            flex-shrink: 0;
+            padding: 7px 18px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.18);
+            background: transparent;
+            color: rgba(255, 215, 0, 0.45);
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all .22s;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .rate-tab.active {
+            background: linear-gradient(135deg, #8B0050, #6a003c);
+            border-color: rgba(255, 215, 0, 0.45);
+            color: var(--gold);
+            box-shadow: 0 0 14px rgba(139, 0, 80, 0.45);
+        }
+
+        .rate-slides-wrap {
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.13);
+            border-top: none;
+            border-radius: 0 0 14px 14px;
+            background: rgba(139, 0, 80, 0.07);
+        }
+
+        .rate-slides {
+            display: flex;
+            transition: transform .38s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .rate-slide {
+            min-width: 100%;
+            padding: 20px 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .rate-item {
+            border-radius: 12px;
+            padding: 16px 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.12);
+            background: rgba(139, 0, 80, 0.15);
+        }
+
+        .rate-item.full {
+            grid-column: 1/-1;
+        }
+
+        .rate-item-label {
+            font-family: 'Cinzel', serif;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: rgba(255, 215, 0, 0.5);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .rate-item-value {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700, #FFC200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .rate-item-sub {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .rate-item-badge {
+            display: inline-block;
+            margin-top: 7px;
+            background: rgba(255, 215, 0, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.18);
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: rgba(255, 215, 0, 0.65);
+            text-transform: uppercase;
+        }
+
+        .rate-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 0 13px;
+            background: rgba(139, 0, 80, 0.07);
+            border: 1px solid rgba(255, 215, 0, 0.13);
+            border-top: none;
+            border-radius: 0 0 14px 14px;
+        }
+
+        .rate-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 215, 0, 0.18);
+            cursor: pointer;
+            transition: all .25s;
+        }
+
+        .rate-dot.active {
+            background: var(--gold);
+            width: 20px;
+            border-radius: 3px;
+        }
+
+        /* ── Features ── */
+
+        .features-wrap {
+            margin: 0 22px 22px;
+            border: 1px solid rgba(255, 215, 0, 0.12);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .features-head {
+            background: rgba(139, 0, 80, 0.22);
+            padding: 11px 18px;
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--gold);
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .feat-list {
+            list-style: none;
+        }
+
+        .feat-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .feat-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feat-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: rgba(139, 0, 80, 0.3);
+            border: 1px solid rgba(255, 215, 0, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .feat-val {
+            margin-left: auto;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        /* ── Footer ── */
+
+        .footer {
+            padding: 22px 28px;
+            border-top: 1px solid rgba(255, 215, 0, 0.08);
+            background: rgba(139, 0, 80, 0.08);
+            text-align: center;
+        }
+
+        .footer-crown {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 8px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+            50% {
+                transform: translateY(-5px)
+            }
+        }
+
+        .footer-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.38);
+            line-height: 1.8;
+        }
+
+        .footer-text strong {
+            color: rgba(255, 215, 0, 0.6);
+        }
+
+        .trust-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(139, 0, 80, 0.12);
+            border: 1px solid rgba(255, 215, 0, 0.14);
+            border-radius: 30px;
+            padding: 5px 14px;
+            font-family: 'Cinzel', serif;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: rgba(255, 215, 0, 0.6);
+            text-transform: uppercase;
+        }
+
+        /* ── Fixed Bottom Bar ── */
+
+        .fixed-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: linear-gradient(180deg, rgba(17, 0, 9, 0.96), rgba(8, 0, 5, 0.99));
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 -4px 40px rgba(139, 0, 80, 0.3);
+            padding: 12px 20px 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-fixed {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 400px;
+            padding: 16px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #50ff00 0%, #38a020 40%, #d4c200 75%, #28c01a 100%);
+            background-size: 200% auto;
+            color: #1a0010;
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(80, 200, 0, 0.32), 0 2px 8px rgba(0, 0, 0, 0.4);
+            animation: shimmer 3s linear infinite;
+            transition: transform .15s;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-fixed::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%);
+            transform: translateX(-120%);
+            animation: shine 2.5s ease-in-out infinite;
+        }
+
+        .btn-fixed .ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            border: 2px solid rgba(255, 215, 0, 0.6);
+            animation: pulse 2s ease-out infinite;
+        }
+
+        .btn-fixed:active {
+            transform: scale(0.97);
+        }
+
+        @supports(padding-bottom:env(safe-area-inset-bottom)) {
+            .fixed-bar {
+                padding-bottom: calc(16px + env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sparks" id="sparks"></div>
+
+    <div class="wrapper">
+        <div class="card">
+
+            <!-- Ticker -->
+            <div class="ticker">
+                <div class="ticker-inner" id="ticker"></div>
+            </div>
+
+            <!-- Hero -->
+            <div class="hero">
+                <div class="logo-frame">
+                    <img src="./images/logo.png" class="logo-img" />
+                </div>
+                <div class="brand-name">Kalyan</div>
+                <div class="brand-sub">Master</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Tagline -->
+            <div class="tagline">
+                <h2>भारत का <em>सबसे शाही</em> मटका प्लेटफॉर्म</h2>
+                <p>लाखों की कमाई, मिनटों में निकासी — जहाँ जीत की गारंटी है।</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-val">₹ </div>
+                    <div class="stat-label">Min Deposit</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-val">15m</div>
+                    <div class="stat-label">Withdrawal</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-val">24/7</div>
+                    <div class="stat-label">Support</div>
+                </div>
+            </div>
+
+            <!-- Download Button -->
+            <div class="btn-wrap">
+                <div class="btn-bg"></div>
+                <a href="https://github.com/marketingrunning8-cpu/kmapp/releases/download/app/app-release.apk" onclick="copyReferralAndDownload(event)" class="btn-download">
+                    <span class="pulse"></span>
+                    👑 Download Now – FREE
+                </a>
+            </div>
+
+            <!-- Rate Slider -->
+            <div class="rates-section">
+                <div class="rates-head">💰 Game Points</div>
+                <div class="rate-tabs" id="rateTabs">
+                        <button class="rate-tab  active " data-slide="0">Single Digit</button>
+                        <button class="rate-tab " data-slide="1">Jodi Digit</button>
+                        <button class="rate-tab " data-slide="2">Red Bracket</button>
+                        <button class="rate-tab " data-slide="3">Single Pana</button>
+                        <button class="rate-tab " data-slide="4">Dubble Pana</button>
+                        <button class="rate-tab " data-slide="5">Triple Pana</button>
+                        <button class="rate-tab " data-slide="6">Half Sangam</button>
+                        <button class="rate-tab " data-slide="7">Full Sangam</button>
+                </div>
+                <div class="rate-slides-wrap">
+                    <div class="rate-slides" id="rateSlides">
+                            <div class="rate-slide">
+                                <div class="rate-item full">
+                                    <div class="rate-item-label">Single Digit</div>
+                                    <div class="rate-item-value" style="font-size:20px">10–100</div>
+                                    <div class="rate-item-badge">🏆 Most Popular</div>
+                                </div>
+                            </div>
+                                                    <div class="rate-slide">
+                                <div class="rate-item full">
+                                    <div class="rate-item-label">Jodi Digit</div>
+                                    <div class="rate-item-value" style="font-size:20px">10–1000</div>
+                                    <div class="rate-item-badge">🏆 Most Popular</div>
+                                </div>
+                            </div>
+                                                    <div class="rate-slide">
+                                <div class="rate-item full">
+                                    <div class="rate-item-label">Red Bracket</div>
+                                    <div class="rate-item-value" style="font-size:20px">10–975</div>
+                                    <div class="rate-item-badge">🏆 Most Popular</div>
+                                </div>
+                            </div>
+                                                    <div class="rate-slide">
+                                <div class="rate-item full">
+                                    <div class="rate-item-label">Single Pana</div>
+                                    <div class="rate-item-value" style="font-size:20px">10–1600</div>
+                                    <div class="rate-item-badge">🏆 Most Popular</div>
+                                </div>
+                            </div>
+                                                    <div class="rate-slide">
+                                <div class="rate-item full">
+                                    <div class="rate-item-label">Dubble Pana</div>
+                                    <div class="rate-item-value" style="font-size:20px">10–3200</div>
+                                    <div class="rate-item-badge">🏆 Most Popular</div>
+                                </div>
+                            </div>
+                                                    <div class="rate-slide">
+                                <div class="rate-item full">
+                                    <div class="rate-item-label">Triple Pana</div>
+                                    <div class="rate-item-value" style="font-size:20px">10–10000</div>
+                                    <div class="rate-item-badge">🏆 Most Popular</div>
+                                </div>
+                            </div>
+                                                    <div class="rate-slide">
+                                <div class="rate-item full">
+                                    <div class="rate-item-label">Half Sangam</div>
+                                    <div class="rate-item-value" style="font-size:20px">10–10000</div>
+                                    <div class="rate-item-badge">🏆 Most Popular</div>
+                                </div>
+                            </div>
+                                                    <div class="rate-slide">
+                                <div class="rate-item full">
+                                    <div class="rate-item-label">Full Sangam</div>
+                                    <div class="rate-item-value" style="font-size:20px">10–100000</div>
+                                    <div class="rate-item-badge">🏆 Most Popular</div>
+                                </div>
+                            </div>
+                                            </div>
+                </div>
+                <div class="rate-dots" id="rateDots">
+                        <div class="rate-dot  active " data-slide="0"></div>
+                        <div class="rate-dot " data-slide="1"></div>
+                        <div class="rate-dot " data-slide="2"></div>
+                        <div class="rate-dot " data-slide="3"></div>
+                        <div class="rate-dot " data-slide="4"></div>
+                        <div class="rate-dot " data-slide="5"></div>
+                        <div class="rate-dot " data-slide="6"></div>
+                        <div class="rate-dot " data-slide="7"></div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="features-wrap">
+                <div class="features-head">✦ Royal Benefits</div>
+                <ul class="feat-list">
+                    <li><span class="feat-icon">🔒</span> 100% Safe & Secure</li>
+                    <li><span class="feat-icon">📞</span> 24×7 VIP Support</li>
+                </ul>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <span class="footer-crown">👑</span>
+                <div class="footer-text">
+                    इधर-उधर धोखा न खाएं —<br>
+                    <strong>Kalyan Master के साथ जुड़ें, जिंदगी भर का भरोसा पाएं।</strong><br> आपका विश्वास, हमारी शाही गारंटी ♥
+                </div>
+                <div class="trust-row">
+                    <span class="trust-badge">✦ Trusted</span>
+                    <span class="trust-badge">✦ Royal</span>
+                    <span class="trust-badge">✦ Instant Pay</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Fixed Download Bar -->
+    <div class="fixed-bar">
+        <!-- href mein 'blob' ki jagah 'raw' kar diya hai -->
+        <a href="https://github.com/marketingrunning8-cpu/kmapp/releases/download/app/app-release.apk" onclick="copyReferralAndDownload(event)" class="btn-fixed">
+            <span class="ring"></span>
+            👑 Download App – FREE
+        </a>
+    </div>
+
+    <script>
+        // Sparks
+        const el = document.getElementById('sparks');
+        for (let i = 0; i < 35; i++) {
+            const s = document.createElement('div');
+            s.className = 'spark';
+            s.style.left = (Math.random() * 100) + 'vw';
+            const sz = Math.random() * 3 + 1.5;
+            s.style.width = s.style.height = sz + 'px';
+            s.style.animationDuration = (Math.random() * 10 + 7) + 's';
+            s.style.animationDelay = (Math.random() * 14) + 's';
+            s.style.background = Math.random() > .75 ? '#8B0050' : '#FFD700';
+            el.appendChild(s);
+        }
+
+        // Ticker
+        const tickerEl = document.getElementById('ticker');
+        const items = [
+            '🏆 India\'s Most Trusted Application', '💰 10,000+ Winners Daily',
+            '⚡ Instant Withdral', '👑 Kalyan Master',
+            '🎯 Single: 10–100  Jodi: 10–100', '🔒 100% Safe & Secure',
+            '📞 24×7 VIP Support', '✦ Join & Start Today'
+        ];
+        [...items, ...items].forEach(t => {
+            const s = document.createElement('span');
+            s.className = 'ticker-item';
+            s.textContent = t + ' ◆ ';
+            tickerEl.appendChild(s);
+        });
+
+        // Rate Slider
+        const slides = document.getElementById('rateSlides');
+        const tabs = document.querySelectorAll('.rate-tab');
+        const dots = document.querySelectorAll('.rate-dot');
+        let cur = 0,
+            auto;
+
+        function goTo(i) {
+            cur = i;
+            slides.style.transform = `translateX(-${i*100}%)`;
+            tabs.forEach((t, j) => t.classList.toggle('active', j === i));
+            dots.forEach((d, j) => d.classList.toggle('active', j === i));
+        }
+        tabs.forEach(t => t.addEventListener('click', () => {
+            goTo(+t.dataset.slide);
+            reset();
+        }));
+        dots.forEach(d => d.addEventListener('click', () => {
+            goTo(+d.dataset.slide);
+            reset();
+        }));
+        let tx = null;
+        slides.addEventListener('touchstart', e => {
+            tx = e.touches[0].clientX;
+        }, {
+            passive: true
+        });
+        slides.addEventListener('touchend', e => {
+            if (tx === null) return;
+            const d = tx - e.changedTouches[0].clientX;
+            if (Math.abs(d) > 40) {
+                goTo(d > 0 ? Math.min(cur + 1, 3) : Math.max(cur - 1, 0));
+                reset();
+            }
+            tx = null;
+        });
+
+        function reset() {
+            clearInterval(auto);
+            auto = setInterval(() => goTo((cur + 1) % 4), 3500);
+        }
+        reset();
+
+        
+        function copyReferralAndDownload(event) {
+            // 1. URL se referCode nikalna
+            const urlParams = new URLSearchParams(window.location.search);
+            const referCode = urlParams.get('referCode');
+
+            if (referCode) {
+                // 2. Clipboard mein copy karna
+                const tempInput = document.createElement("input");
+                tempInput.value = referCode;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                
+                console.log("Referral copied: " + referCode);
+                // Optional: Aap user ko chota sa alert ya toast dikha sakte hain
+            }
+        }
+    </script>
+</body>
+
+</html>
